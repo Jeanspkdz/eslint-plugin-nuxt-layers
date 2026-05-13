@@ -76,7 +76,7 @@ export default {
       for (const ref of canImport) {
         if (ref !== '*' && !layerNames.includes(ref)) {
           // Report configuration error at the first file processed
-          const filename = context.getFilename()
+          const filename = context.filename
           if (filename !== '<input>') {
             context.report({
               loc: { line: 1, column: 0 },
@@ -93,7 +93,7 @@ export default {
     }
 
     function getCurrentLayer() {
-      const filename = context.getFilename()
+      const filename = context.filename
       const normalized = path.normalize(filename).replace(/\\/g, '/')
 
       const marker = `/${rootDir}/`
@@ -172,7 +172,7 @@ export default {
     if (!currentLayer) return {}
 
     function checkImport(node, importPath) {
-      const filename = context.getFilename()
+      const filename = context.filename
       const importedLayer = getImportedLayer(importPath, filename)
       if (!importedLayer) return
       if (currentLayer === importedLayer) return
